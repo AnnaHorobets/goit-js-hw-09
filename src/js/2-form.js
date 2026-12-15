@@ -5,7 +5,7 @@ const formState = {
 const formKey = 'feedback-form-state';
 const form = document.querySelector('.feedback-form');
 form.addEventListener('input', event => {
-  formState[event.target.name] = event.target.value.trim();
+  formState[event.target.name] = event.target.value;
   localStorage.setItem(formKey, JSON.stringify(formState));
 });
 
@@ -22,8 +22,10 @@ if (savedData) {
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  if (!formState.email || !formState.message) {
-    alert('Fill please all fields');
+  const email = formState.email.trim();
+  const message = formState.message.trim();
+  if (!email || !message) {
+    return alert('Fill please all fields');
   }
   console.log(formState);
   localStorage.removeItem(formKey);
